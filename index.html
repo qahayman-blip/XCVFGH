@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>اختبار الأحياء · الوحدة السادسة · العضلات والقلب · مع الصور التوضيحية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e2f5a 0%, #0f2a3f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .quiz-container {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffffef;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(220, 180, 80, 0.5);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(115deg, #1e3a5f 0%, #2b4f6e 40%, #bc5a2c 80%, #e67e22 100%);
+            padding: 18px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 4px solid #ffbf69;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff6e0;
+            text-shadow: 2px 2px 0 #a03e1a;
+        }
+
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 12px;
+        }
+
+        .header-icons i {
+            font-size: 1.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .header-icons .fa-dumbbell { color: #f9c74f; }
+        .header-icons .fa-heartbeat { color: #f9844a; }
+        .header-icons .fa-microscope { color: #90be6d; }
+        .header-icons .fa-chart-line { color: #f94144; }
+
+        .header p {
+            color: #ffefcf;
+            font-weight: 500;
+            margin-top: 12px;
+            background: rgba(0,0,0,0.25);
+            display: inline-block;
+            padding: 4px 20px;
+            border-radius: 60px;
+        }
+
+        .settings-bar {
+            background: #eef2f9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 2px solid #f3bc6e;
+        }
+
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2c3e4e;
+        }
+
+        .settings-item i {
+            font-size: 1.3rem;
+            color: #c4450c;
+        }
+
+        .settings-item select, .toggle-switch {
+            background: white;
+            border: 1px solid #d98e3a;
+            border-radius: 60px;
+            padding: 6px 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-switch input {
+            accent-color: #e67e22;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #fcf9f0;
+            border-bottom: 2px solid #ffcf9a;
+        }
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px 0;
+            font-weight: 700;
+            color: #5f4c2b;
+            cursor: pointer;
+            background: #fff5e6;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-tab i {
+            margin-left: 6px;
+        }
+        .nav-tab.active {
+            color: #c95a0f;
+            border-bottom: 3px solid #e67e22;
+            background: #fff9ef;
+        }
+
+        .content-panel {
+            background: #fefdf7;
+            padding: 22px 20px 30px;
+            min-height: 650px;
+        }
+
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e0b074;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .difficulty-badge {
+            background: #f1dbc0;
+            padding: 5px 14px;
+            border-radius: 40px;
+            color: #a5581a;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            background: #ffffff;
+            padding: 28px 20px;
+            border-radius: 32px;
+            box-shadow: 0 6px 0 #e0c8a8;
+            border: 1px solid #f2c98b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e2f3a;
+            line-height: 1.5;
+        }
+
+        /* منطقة عرض الصور */
+        .figure-container {
+            background: #faf0df;
+            border-radius: 32px;
+            margin: 20px 0 20px 0;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #f1cf9a;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        }
+        .figure-container img {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            background: white;
+            padding: 8px;
+        }
+        .figure-caption {
+            font-size: 0.8rem;
+            color: #9b6a3c;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 24px 0 20px;
+        }
+
+        .option-btn {
+            background: #f2efe7;
+            border: 2px solid #e1b577;
+            color: #2c3e2f;
+            padding: 14px 8px;
+            border-radius: 60px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.05s linear;
+            box-shadow: 0 3px 0 #bfa06b;
+        }
+        .option-btn.selected {
+            background: #f3b268;
+            border-color: #d35400;
+            color: white;
+            box-shadow: 0 0 0 2px #f7bc6c;
+        }
+
+        .answer-box {
+            background: #fef3e0;
+            border-right: 10px solid #e67e22;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 18px 0;
+            text-align: right;
+        }
+        .answer-box.correct {
+            border-right-color: #2ecc71;
+            background: #e6f7ec;
+        }
+        .answer-box.wrong {
+            border-right-color: #e74c3c;
+            background: #ffe7e5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 28px;
+        }
+        .nav-btn {
+            background: #dfc9aa;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #3e2a1b;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #a98154;
+        }
+        .nav-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a98154;}
+
+        .stats-card {
+            background: #fcf8f0;
+            border-radius: 32px;
+            padding: 28px;
+            border: 1px solid #e2bc84;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #efd5b5;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 35px 0 15px;
+        }
+        .social-link {
+            font-size: 2rem;
+            color: #b75f2a;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #a57748;
+        }
+        @media (max-width: 560px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <h1><i class="fas fa-dumbbell"></i> الأحياء التطبيقي · الوحدة السادسة <i class="fas fa-heartbeat"></i></h1>
+        <div class="header-icons">
+            <i class="fas fa-dumbbell"></i>
+            <i class="fas fa-heartbeat"></i>
+            <i class="fas fa-microscope"></i>
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <p>التركيب العضلي · انقباض العضلات · العضلة القلبية · تخطيط القلب · مع الأشكال التوضيحية</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="settings-item"><i class="fas fa-list-ol"></i><select id="questionCountSelect"><option value="10">10 أسئلة</option><option value="20" selected>20 سؤالاً (جميع الأسئلة)</option></select></div>
+        <div class="settings-item"><i class="fas fa-hourglass-half"></i><select id="timeLimitSelect"><option value="0">⏳ غير محدود</option><option value="45" selected>45 دقيقة</option></select></div>
+        <div class="settings-item"><i class="fas fa-chart-line"></i><select id="difficultySelect"><option value="mixed" selected>🌓 متنوع (جميع المستويات)</option></select></div>
+        <div class="settings-item"><i class="fas fa-bolt"></i><div class="toggle-switch"><span>تغذية فورية</span><input type="checkbox" id="instantAnswerToggle" checked><span>📘</span></div></div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen-alt"></i> الاختبار</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-simple"></i> الإحصائيات</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> إعدادات</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <div id="examPanel"></div>
+        <div id="statsPanel" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // ==================================================================
+    // الأسئلة الكاملة (20 سؤالاً) من الوحدة السادسة + الصور المرفقة لكل سؤال يحتاج رسماً
+    // تم إضافة روابط الصور: الأسئلة 1,3,7,8,15,20 حسب الطلب
+    // ==================================================================
+    const FULL_QUESTION_SET = [
+        { // س1
+            text: "اعتمادًا على الشكل المجاور، الجزء المُشار إليه بالرقم (3) يُمثّل واحدة من العبارات الآتية:",
+            options: ["عضلة غير مخططة إرادية الحركة.", "عضلة هيكلية غير مخططة.", "عضلة مخططة إرادية الحركة.", "عضلة غير مخططة لا إرادية الحركة."],
+            answer: "عضلة غير مخططة لا إرادية الحركة.",
+            level: "medium",
+            explanation: "الرقم (3) في الشكل يشير إلى العضلة الملساء (غير مخططة) ولا إرادية الحركة، توجد في جدران الأوعية والأحشاء.",
+            figure: "https://i.ibb.co/vC81K1px/1.png",
+            figureCaption: "الشكل (1) - أنواع العضلات: الرقم 3 يشير إلى العضلة الملساء (غير مخططة، لا إرادية)."
+        },
+        { // س2
+            text: "جهد الفعل الذي ينتشر على طول الأنبيبات المستعرضة في الألياف العضلية يتسبب بشكل مباشر في:",
+            options: ["حركة بروتين التربوميوسين.", "ارتباط الجسور العرضية بالميوسين.", "إطلاق أيونات الكالسيوم من الشبكة الإندوبلازمية.", "تحلل جزيئات ATP."],
+            answer: "إطلاق أيونات الكالسيوم من الشبكة الإندوبلازمية.",
+            level: "easy",
+            explanation: "جهد الفعل في الأنابيب T ينتقل إلى الشبكة الساركوبلازمية ويسبب فتح قنوات Ca²⁺ وإطلاق الكالسيوم."
+        },
+        { // س3 -> مع الصورة 3.png
+            text: "اعتمادًا على الشكل المجاور، الرقم الذي يُشير إلى الخلية العضلية مُتعدَّدة النوى، واسم الجزء (7) على الترتيب:",
+            options: ["(3) ، قطعة عضلية", "(6) ، قطعة عضلية", "(3) ، لييف عضلي", "(6) ، لييف عضلي"],
+            answer: "(3) ، قطعة عضلية",
+            level: "hard",
+            explanation: "الخلية العضلية متعددة النوى يرمز لها بالرقم 3، والجزء (7) هو الساركومير (القطعة العضلية) بين خطي Z.",
+            figure: "https://i.ibb.co/gFbcLFHs/3.png",
+            figureCaption: "الشكل (3) - الليف العضلي الهيكلي: الرقم 3 ← خلية عضلية متعددة النوى، الرقم 7 ← قطعة عضلية (ساركومير)."
+        },
+        { // س4
+            text: "البروتين الذي له موقع ارتباط مع أيونات الكالسيوم:",
+            options: ["الميوسين", "الأكتين", "التروبوميوسين", "التروبونين"],
+            answer: "التروبونين",
+            level: "easy",
+            explanation: "مركب التروبونين (الوحدة C) يرتبط بأيونات الكالسيوم مما يؤدي إلى كشف موقع ربط الميوسين على الأكتين."
+        },
+        { // س5
+            text: "تحتاج عملية تكون وفك الجسور العرضية إلى طاقة مصدرها:",
+            options: ["الجلوكوز", "GTP", "ATP", "الكالسيوم"],
+            answer: "ATP",
+            level: "medium",
+            explanation: "تحلل ATP يوفر الطاقة لحركة رأس الميوسين وتحرير الجسر العرضي."
+        },
+        { // س6
+            text: "أي العمليات التالية تحدث أثناء انقباض العضلة وتحتاج إلى طاقة مباشرة من أجل عودة الألياف إلى وضع الاسترخاء؟",
+            options: ["الانتشار البسيط", "النقل النشط", "الإخراج الخلوي", "الخاصية الأسموزية"],
+            answer: "النقل النشط",
+            level: "medium",
+            explanation: "مضخة الكالسيوم (Ca²⁺-ATPase) تعيد Ca²⁺ إلى الشبكة الساركوبلازمية بعملية النقل النشط."
+        },
+        { // س7 -> صورة 7.png
+            text: "الشكل المجاور يُبين خيوط الأكتين، إلى ماذا تُشير كل من الأجزاء (1,2,3,4,5,6)؟",
+            options: ["1:أكتين، 2:تروبونين، 3:تروبوميوسين، 4:مواقع ربط الميوسين، 5:Ca²⁺", 
+                     "1:أكتين، 2:تروبونين، 3:تروبوميوسين، 4:ATP، 5:ميوسين", 
+                     "1:تروبوميوسين، 2:أكتين، 3:تروبونين، 4:مواقع ربط، 5:ATP",
+                     "1:أكتين، 2:تروبوميوسين، 3:تروبونين، 4:مواقع ربط الميوسين، 5:كالكسيوم"],
+            answer: "1:أكتين، 2:تروبونين، 3:تروبوميوسين، 4:مواقع ربط الميوسين، 5:Ca²⁺",
+            level: "hard",
+            explanation: "الترتيب الصحيح: خيط الأكتين الرئيسي (1)، التروبونين (2)، التروبوميوسين (3)، مواقع ربط الميوسين (4)، وأيون الكالسيوم (5).",
+            figure: "https://i.ibb.co/tPQ2drcs/7.png",
+            figureCaption: "الشكل (7) - خيوط الأكتين الرفيعة: الأجزاء المرقمة وفق المفتاح الصحيح."
+        },
+        { // س8 -> صورة 8.png
+            text: "اعتمادًا على الشكل المجاور الذي يبين تركيب القطعة العضلية، ما الرمز الذي يُشير إلى المنطقة الفاتحة؟",
+            options: ["A", "I", "H", "Z"],
+            answer: "I",
+            level: "medium",
+            explanation: "المنطقة الفاتحة (I band) تحتوي على خيوط الأكتين فقط، وتقع بين خطوط Z، بينما المنطقة A داكنة تحتوي على الميوسين.",
+            figure: "https://i.ibb.co/zh4xDKw4/8.png",
+            figureCaption: "الشكل (8) - القطعة العضلية (الساركومير): المنطقة الفاتحة = I band."
+        },
+        { // س9
+            text: "عندما تكون القطعة العضلية منبسطة، المسافة من كل خط Z إلى طرف خيط الميوسين هي 0.2 µm، وعند الانقباض الكامل تلامس أطراف خيوط الميوسين خطي Z. إذا احتوى الليف العضلي على 3000 قطعة عضلية، فإن المسافة الكلية لتقصير الليف العضلي تساوي:",
+            options: ["1800 µm", "2.4 mm", "600 µm", "1.2 mm"],
+            answer: "1.2 mm",
+            level: "hard",
+            explanation: "التقصير لكل ساركومير = 0.2 µm (جانب Z إلى الميوسين) + 0.2 µm من الجانب الآخر = 0.4 µm لكل قطعة. 0.4 µm × 3000 = 1200 µm = 1.2 mm."
+        },
+        { // س10
+            text: "بماذا تتميز العضلة الملساء؟",
+            options: ["وجود خطوط ليفية واضحة تحت المجهر الضوئي", "انتظام ترتيب خيوط الأكتين والميوسين داخل الخلية", "عدم ظهور خطوط ليفية تحت المجهر الضوئي", "احتواؤها على عدد كبير من النوى"],
+            answer: "عدم ظهور خطوط ليفية تحت المجهر الضوئي",
+            level: "easy",
+            explanation: "العضلات الملساء لا تحتوي على التخطط العرضي بسبب عدم انتظام ترتيب الأكتين والميوسين."
+        },
+        { // س11
+            text: "بالمقارنة مع العضلات الهيكلية، تتميز العضلات الملساء بأنها:",
+            options: ["أسرع في الانقباض", "أبطأ في الانقباض لكنها تتحمل الانقباض مدة أطول ولا تتعب بسهولة", "تنعب بسرعة كبيرة", "تنقبض بقوة أكبر"],
+            answer: "أبطأ في الانقباض لكنها تتحمل الانقباض مدة أطول ولا تتعب بسهولة",
+            level: "easy",
+            explanation: "العضلات الملساء تنقبض ببطء ولكنها تحافظ على التوتر لفترات طويلة باستهلاك قليل للطاقة."
+        },
+        { // س12
+            text: "ترتبط الألياف العضلية القلبية بعضها ببعض من خلال مناطق تُسمى:",
+            options: ["الأنيبيبات المستعرضة", "الأقراص البينية", "صانع الخطو", "تفرعات"],
+            answer: "الأقراص البينية",
+            level: "easy",
+            explanation: "الأقراص البينية (Intercalated discs) تحتوي على موصلات فجوية وموصلات رابطة لربط خلايا القلب."
+        },
+        { // س13
+            text: "أيّ العبارات الآتية تصف آلية انقباض العضلة القلبية بشكل صحيح؟",
+            options: ["تحتاج إلى تحفيز عصبي لبدء الانقباض", "لا تستطيع توليد جهد الفعل بنفسها", "تنقبض تلقائيًا دون الحاجة إلى تحفيز من الجهاز العصبي", "تنقبض بإرادة الشخص"],
+            answer: "تنقبض تلقائيًا دون الحاجة إلى تحفيز من الجهاز العصبي",
+            level: "medium",
+            explanation: "القلب يتمتع بتلقائية بسبب خلايا منظم ضربات القلب (العقدة الجيبية)."
+        },
+        { // س14
+            text: "تعرّض شخص لمادة كيميائية تمنع الجهاز العصبي اللاارادي من التحكم بعضلة القلب، فما التأثير المحتمل على وظيفة القلب؟",
+            options: ["ينبض القلب بسرعة ثابتة لا تتأثر بالنشاط البدني", "لا يتأثر القلب؛ لأن صانع الخطو مسؤول عن توليد جهد الفعل", "تتوقف الأقراص البينية عن توصيل الإشارات", "يتوقف القلب عن النبض تمامًا"],
+            answer: "لا يتأثر القلب؛ لأن صانع الخطو مسؤول عن توليد جهد الفعل",
+            level: "hard",
+            explanation: "العقدة الجيبية الأذينية تولد الإيقاع الأساسي بشكل ذاتي، والجهاز العصبي اللاارادي ينظم السرعة فقط."
+        },
+        { // س15 -> صورة 15.png
+            text: "الشكل المجاور يبين تركيب ألياف العضلة القلبية، إلى ماذا تشير الأرقام (1,2,3,4)؟",
+            options: ["1:قرص بيني، 2:ليف عضلي، 3:تفرعات، 4:نواة", "1:قرص بيني، 2:تفرعات، 3:ليف عضلي، 4:نواة", "1:نواة، 2:ليف عضلي، 3:تفرعات، 4:قرص بيني", "1:نواة، 2:تفرعات، 3:ليف عضلي، 4:قرص بيني"],
+            answer: "1:نواة، 2:تفرعات، 3:ليف عضلي، 4:قرص بيني",
+            level: "medium",
+            explanation: "خلية عضلة القلب: نواة مركزية (1)، تفرعات (2)، لييفات عضلية (3)، أقراص بينية موصلة (4).",
+            figure: "https://i.ibb.co/Mx1vXQvL/15.png",
+            figureCaption: "الشكل (15) - تركيب ألياف العضلة القلبية: الأرقام وفق الترتيب (نواة، تفرعات، ليف عضلي، قرص بيني)."
+        },
+        { // س16
+            text: "يمكن أن يحدث تشنّج العضلات في:",
+            options: ["العضلات القلبية فقط", "العضلات الهيكلية فقط", "العضلات الملساء أو الهيكلية", "العضلات الملساء فقط"],
+            answer: "العضلات الملساء أو الهيكلية",
+            level: "medium",
+            explanation: "التشنج العضلي يحدث في العضلات الإرادية (الهيكلية) والملساء (مثل تشنج القولون)."
+        },
+        { // س17
+            text: "يُعدّ النوع الأكثر شيوعًا من ضمور العضلات؟",
+            options: ["الضمور العضلي الشوكي", "مرض أديسون", "مرض دوشين (DMD)", "التهاب العضلات"],
+            answer: "مرض دوشين (DMD)",
+            level: "medium",
+            explanation: "الحثل العضلي الدوشيني هو الأكثر شيوعاً بين أنواع ضمور العضلات ويؤثر بشكل رئيسي على الذكور."
+        },
+        { // س18
+            text: "ما السبب وراء تأخر الإشارة الكهربائية عند العقدة الأذينية البطينية (AV)؟",
+            options: ["لضمان تفريغ الأذينين بالكامل قبل انقباض البطينين", "لتسريع ضخ الدم إلى البطينين", "لتقليل نشاط الحزم والألياف", "لتحفيز العضلات على الاسترخاء"],
+            answer: "لضمان تفريغ الأذينين بالكامل قبل انقباض البطينين",
+            level: "easy",
+            explanation: "التأخير عند العقدة الأذينية البطينية (~100 مللي ثانية) يسمح بامتلاء البطينين بالدم قبل انقباضهما."
+        },
+        { // س19
+            text: "تسلسل انتقال الإشارات الكهربائية الصحيح في نسيج العضلة القلبية:",
+            options: ["SA → AV → حزم التفرعات وألياف بوركنجي → البطينين", "SA → AV → البطينين → حزم التفرعات", "AV → SA → البطينين → حزم بوركنجي", "AV → SA → حزم بوركنجي → البطينين"],
+            answer: "SA → AV → حزم التفرعات وألياف بوركنجي → البطينين",
+            level: "medium",
+            explanation: "النظام التوصيلي: العقدة الجيبية (SA) ← العقدة الأذينية البطينية (AV) ← حزمة هيس ← ألياف بوركنجي ← عضلات البطينين."
+        },
+        { // س20 -> صورة 20.png
+            text: "المخططات المجاورة لتخطيط القلب (ECG) كل مرحلة مرقمة (1,2,3,4)، واحدة من الخيارات التالية لا تتوافق مع رقم الخطوة:",
+            options: ["الخطوة (1) انتشار الإشارات من الـSA", "الخطوة (2) تأخر الإشارات عند العقدة AV", "الخطوة (3) نقل الإشارات عبر التفرعات وألياف بوركنجي", "الخطوة (4) انتشار الإشارات في جميع أنحاء الأذين"],
+            answer: "الخطوة (4) انتشار الإشارات في جميع أنحاء الأذين",
+            level: "hard",
+            explanation: "الخطوة (4) تمثل عودة الاستقطاب البطيني (موجة T) وليس انتشار الإشارة في الأذينين. الموجة P هي المسؤولة عن انتشار الأذينين (الخطوة 1).",
+            figure: "https://i.ibb.co/PsF9RYqJ/20.png",
+            figureCaption: "الشكل (20) - مخطط تخطيط القلب ECG: الأرقام تشير إلى مراحل مختلفة، والخطوة 4 لا تمثل انتشار الأذينين."
+        }
+    ];
+
+    let activeQuestions = [...FULL_QUESTION_SET];
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let instantEnabled = true;
+    let examStartTime = Date.now();
+
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const qCountSelect = document.getElementById('questionCountSelect');
+    const difficultySelect = document.getElementById('difficultySelect');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+    const timeLimitSelect = document.getElementById('timeLimitSelect');
+
+    function filterQuestions() {
+        let count = parseInt(qCountSelect.value, 10);
+        activeQuestions = FULL_QUESTION_SET.slice(0, count);
+        if(activeQuestions.length === 0) activeQuestions = [...FULL_QUESTION_SET];
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        currentIndex = 0;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+
+    function renderCurrentQuestion() {
+        if (!activeQuestions.length) return;
+        const q = activeQuestions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        let html = `<div class="question-counter"><span>السؤال ${currentIndex+1} / ${activeQuestions.length}</span><span class="difficulty-badge"><i class="fas fa-chart-simple"></i> ${q.level === 'easy' ? 'سهل' : (q.level === 'hard' ? 'صعب' : 'متوسط')}</span></div>`;
+        html += `<div class="question-text">${q.text}</div>`;
+        
+        // عرض الصورة إذا كانت موجودة في السؤال
+        if(q.figure && q.figure.trim() !== "") {
+            html += `<div class="figure-container">
+                        <img src="${q.figure}" alt="الشكل التوضيحي للسؤال ${currentIndex+1}" loading="lazy">
+                        <div class="figure-caption"><i class="fas fa-eye"></i> ${q.figureCaption || "الشكل المرجعي المعتمد من الامتحان"}</div>
+                      </div>`;
+        }
+        
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if (selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</div>`;
+        });
+        html += `</div>`;
+        
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct' : 'wrong'}">
+                        <strong>${isCorrect ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'}</strong><br>
+                        ✔ الإجابة الصحيحة: ${q.answer}<br>
+                        <span style="font-size:0.85rem;">📘 ${q.explanation}</span>
+                     </div>`;
+        } else if (selected && !instantEnabled) {
+            html += `<div class="answer-box"><i class="fas fa-info-circle"></i> تم حفظ الإجابة. فعّل التغذية الفورية لرؤية التصحيح.</div>`;
+        }
+        
+        html += `<div class="nav-buttons">
+                    <button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}><i class="fas fa-arrow-right"></i> السابق</button>
+                    <button class="nav-btn" id="nextBtn">التالي <i class="fas fa-arrow-left"></i></button>
+                </div>`;
+        examPanelDiv.innerHTML = html;
+        attachOptionEvents();
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if(currentIndex>0){currentIndex--; renderCurrentQuestion();}});
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if(currentIndex<activeQuestions.length-1){currentIndex++; renderCurrentQuestion();}});
+    }
+
+    function attachOptionEvents() {
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.removeEventListener('click', handleOptionClick);
+            btn.addEventListener('click', handleOptionClick);
+        });
+    }
+    
+    function handleOptionClick(e) {
+        const opt = e.currentTarget.dataset.opt;
+        userAnswers[currentIndex] = opt;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+    
+    function updateStatsDisplay() {
+        let totalAnswered = userAnswers.filter(a=>a!==null).length;
+        let correct = userAnswers.filter((ans,i)=> ans === activeQuestions[i]?.answer).length;
+        let wrong = totalAnswered - correct;
+        let percent = totalAnswered ? ((correct/totalAnswered)*100).toFixed(1) : 0;
+        let elapsed = Math.floor((Date.now() - examStartTime)/60000);
+        statsPanelDiv.innerHTML = `<div class="stats-card">
+                                    <div class="stat-row"><span><i class="fas fa-check-circle"></i> الإجابات الصحيحة</span><span>${correct}</span></div>
+                                    <div class="stat-row"><span><i class="fas fa-times-circle"></i> الإجابات الخاطئة</span><span>${wrong}</span></div>
+                                    <div class="stat-row"><span><i class="fas fa-percent"></i> نسبة النجاح</span><span>${percent}%</span></div>
+                                    <div class="stat-row"><span><i class="fas fa-clock"></i> الوقت المستغرق</span><span>${elapsed} دقيقة</span></div>
+                                </div>
+                                <div class="social-links">
+                                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                                </div>
+                                <div class="footer-note">اختبار الأحياء - الوحدة السادسة (العضلات والقلب) - أ. محمد بطاينة - جميع الأشكال معتمدة</div>`;
+    }
+    
+    function switchTab(tab) {
+        if(tab === 'exam') { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active'); renderCurrentQuestion(); }
+        else if(tab === 'stats') { examPanelDiv.style.display='none'; statsPanelDiv.style.display='block'; updateStatsDisplay(); tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active'); }
+        else { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; alert('⚙️ استخدم القوائم العلوية لتغيير عدد الأسئلة أو التغذية الفورية.'); }
+    }
+    
+    instantToggle.addEventListener('change', e=>{ instantEnabled=e.target.checked; renderCurrentQuestion(); });
+    qCountSelect.addEventListener('change', ()=>{ filterQuestions(); });
+    difficultySelect.addEventListener('change', ()=>{ filterQuestions(); });
+    tabExam.addEventListener('click',()=>switchTab('exam'));
+    tabStats.addEventListener('click',()=>switchTab('stats'));
+    tabSettings.addEventListener('click',()=>switchTab('settings'));
+    
+    filterQuestions();
+</script>
+</body>
+</html>
